@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A/C Diagnostic App</title>
+    <!-- Link to the PWA manifest file -->
+    <link rel="manifest" href="./manifest.json">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-800 dark:text-gray-100 p-4">
+
+    <!-- Main Container -->
+    <div class="max-w-md mx-auto bg-white dark:bg-gray-800 shadow-xl rounded-2xl p-6 md:p-8">
+
+        <!-- Header -->
+        <header class="text-center mb-6">
+            <h1 class="text-2xl md:text-3xl font-bold text-blue-600 dark:text-blue-400">A/C Diagnostic</h1>
+            <p class="text-sm md:text-base text-gray-500 dark:text-gray-400">Enter system values to calculate diagnostics.</p>
+        </header>
+
+        <!-- Form Section -->
+        <div class="space-y-6">
+
+            <!-- Unit Information -->
+            <div class="bg-blue-50 dark:bg-blue-950 p-4 rounded-xl shadow-inner">
+                <h2 class="text-lg font-semibold text-blue-700 dark:text-blue-300 mb-2">Unit Information</h2>
+                <div class="space-y-4">
+                    <div>
+                        <label for="model" class="block text-sm font-medium mb-1">Unit Model</label>
+                        <input type="text" id="model" placeholder="Ex: ASZ16-048" class="w-full p-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="serial" class="block text-sm font-medium mb-1">Serial Number</label>
+                        <input type="text" id="serial" placeholder="Ex: 1234567890" class="w-full p-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label for="refrigerant" class="block text-sm font-medium mb-1">Refrigerant Type</label>
+                        <select id="refrigerant" class="w-full p-2 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="R-410A">R-410A</option>
+                            <option value="R-22">R-22</option>
+                            <option value="R-427A">R-427A</option>
+                            <option value="R-454B">R-454B</option>
+                            <option value="R-407C">R-407C</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Measurements Section -->
+            <div class="bg-gray-50 dark:bg-gray-700 p-4 rounded-xl shadow-inner">
+                <h2 class="text-lg font-semibold text-gray-700 dark:text-gray-200 mb-2">System Measurements</h2>
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Suction Pressure -->
+                    <div>
+                        <label for="suctionPressure" class="block text-sm font-medium mb-1">Suction Pressure (psi)</label>
+                        <input type="number" id="suctionPressure" placeholder="Ex: 125" class="w-full p-2 bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <!-- Liquid Pressure -->
+                    <div>
+                        <label for="liquidPressure" class="block text-sm font-medium mb-1">Liquid Pressure (psi)</label>
+                        <input type="number" id="liquidPressure" placeholder="Ex: 350" class="w-full p-2 bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <!-- Suction Line Temp -->
+                    <div>
+                        <label for="suctionLineTemp" class="block text-sm font-medium mb-1">Suction Line Temp (°F)</label>
+                        <input type="number" id="suctionLineTemp" placeholder="Ex: 75" class="w-full p-2 bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <!-- Liquid Line Temp -->
+                    <div>
+                        <label for="liquidLineTemp" class="block text-sm font-medium mb-1">Liquid Line Temp (°F)</label>
+                        <input type="number" id="liquidLineTemp" placeholder="Ex: 95" class="w-full p-2 bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <!-- Vapor Saturation Temp (VSAT) -->
+                    <div>
+                        <label for="vsat" class="block text-sm font-medium mb-1">VSAT (°F)</label>
+                        <input type="number" id="vsat" placeholder="Ex: 40" class="w-full p-2 bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <!-- Temperature Setpoint -->
+                    <div>
+                        <label for="setpointTemp" class="block text-sm font-medium mb-1">Setpoint Temp (°F)</label>
+                        <input type="number" id="setpointTemp" placeholder="Ex: 72" class="w-full p-2 bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <!-- Actual Temperature -->
+                    <div>
+                        <label for="actualTemp" class="block text-sm font-medium mb-1">Actual Temp (°F)</label>
+                        <input type="number" id="actualTemp" placeholder="Ex: 74" class="w-full p-2 bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <!-- Return Air Temperature -->
+                    <div>
+                        <label for="returnAirTemp" class="block text-sm font-medium mb-1">Return Air Temp (°F)</label>
+                        <input type="number" id="returnAirTemp" placeholder="Ex: 75" class="w-full p-2 bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <!-- Supply Temperature -->
+                    <div>
+                        <label for="supplyTemp" class="block text-sm font-medium mb-1">Supply Temp (°F)</label>
+                        <input type="number" id="supplyTemp" placeholder="Ex: 55" class="w-full p-2 bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <!-- Outdoor Temperature -->
+                    <div>
+                        <label for="outdoorTemp" class="block text-sm font-medium mb-1">Outdoor Temp (°F)</label>
+                        <input type="number" id="outdoorTemp" placeholder="Ex: 95" class="w-full p-2 bg-white dark:bg-gray-600 border border-gray-300 dark:border-gray-500 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Display -->
+            <div class="bg-green-50 dark:bg-green-950 p-4 rounded-xl shadow-inner">
+                <h2 class="text-lg font-semibold text-green-700 dark:text-green-300 mb-2">Calculated Diagnostics</h2>
+                <div class="grid grid-cols-2 gap-4 text-center font-bold">
+                    <div>
+                        <p class="text-2xl text-green-600 dark:text-green-400" id="superheatValue">0.0</p>
+                        <p class="text-sm text-green-700 dark:text-green-300">Superheat (°F)</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl text-green-600 dark:text-green-400" id="subcoolValue">0.0</p>
+                        <p class="text-sm text-green-700 dark:text-green-300">Subcool (°F)</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Action Button -->
+            <button id="calculateBtn" class="w-full py-3 bg-blue-500 hover:bg-blue-600 text-white font-bold rounded-lg shadow-lg transition-colors duration-200">
+                Calculate Diagnostics
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Data for simplified P-T charts (Pressure-Temperature) for common refrigerants.
+        // NOTE: This data is for demonstration purposes only and should not be used for actual HVAC diagnostics.
+        // A real app would use a comprehensive, precise P-T chart for accurate lookups.
+        const ptCharts = {
+            'R-410A': {
+                pressures: [100, 110, 120, 130, 140, 150, 160, 300, 350, 400, 450, 500, 550, 600],
+                temperatures: [28.2, 33.3, 38.0, 42.4, 46.5, 50.4, 54.1, 93.0, 104.0, 114.0, 122.0, 130.0, 136.0, 141.0]
+            },
+            'R-22': {
+                pressures: [50, 60, 70, 80, 90, 100],
+                temperatures: [29.8, 36.6, 42.5, 47.9, 52.8, 57.3]
+            },
+            'R-427A': {
+                // Simplified, representative data for a common R-22 replacement
+                pressures: [55, 65, 75, 85, 95, 105],
+                temperatures: [31.5, 38.0, 44.0, 49.5, 54.5, 59.0]
+            },
+            'R-454B': {
+                // Simplified, representative data for a low-GWP refrigerant
+                pressures: [90, 100, 110, 120, 130, 140],
+                temperatures: [29.0, 34.0, 38.5, 42.5, 46.0, 49.5]
+            },
+            'R-407C': {
+                // Simplified, representative data for a high-pressure refrigerant
+                pressures: [250, 300, 350, 400],
+                temperatures: [95.0, 111.0, 125.0, 138.0]
+            }
+        };
+
+        // Function to find saturation temperature from pressure using a simplified P-T chart lookup
+        function getSaturationTemp(refrigerant, pressure) {
+            const chart = ptCharts[refrigerant];
+            if (!chart) return null;
+
+            // Simple linear interpolation to get a temperature from a pressure
+            let temp = null;
+            // Handle edge cases outside of our simplified data range
+            if (pressure < chart.pressures[0] || pressure > chart.pressures[chart.pressures.length - 1]) {
+                return null;
+            }
+
+            for (let i = 0; i < chart.pressures.length - 1; i++) {
+                if (pressure >= chart.pressures[i] && pressure <= chart.pressures[i+1]) {
+                    const pressureDiff = chart.pressures[i+1] - chart.pressures[i];
+                    const tempDiff = chart.temperatures[i+1] - chart.temperatures[i];
+                    const pressureFraction = (pressure - chart.pressures[i]) / pressureDiff;
+                    temp = chart.temperatures[i] + (tempDiff * pressureFraction);
+                    break;
+                }
+            }
+            return temp;
+        }
+
+        // Get references to DOM elements
+        const refrigerantSelect = document.getElementById('refrigerant');
+        const suctionPressureInput = document.getElementById('suctionPressure');
+        const liquidPressureInput = document.getElementById('liquidPressure');
+        const suctionLineTempInput = document.getElementById('suctionLineTemp');
+        const liquidLineTempInput = document.getElementById('liquidLineTemp');
+        const vsatInput = document.getElementById('vsat');
+        const outdoorTempInput = document.getElementById('outdoorTemp');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const superheatValue = document.getElementById('superheatValue');
+        const subcoolValue = document.getElementById('subcoolValue');
+
+        // Add event listener to the calculate button
+        calculateBtn.addEventListener('click', calculateDiagnostics);
+
+        function calculateDiagnostics() {
+            // Get values from input fields
+            const refrigerant = refrigerantSelect.value;
+            const suctionPressure = parseFloat(suctionPressureInput.value) || 0;
+            const liquidPressure = parseFloat(liquidPressureInput.value) || 0;
+            const suctionLineTemp = parseFloat(suctionLineTempInput.value) || 0;
+            const liquidLineTemp = parseFloat(liquidLineTempInput.value) || 0;
+            const vsat = parseFloat(vsatInput.value) || 0;
+            
+            // --- Superheat Calculation ---
+            let calculatedSuperheat = 0;
+            // Superheat is the difference between the actual suction line temperature and the VSAT.
+            // We use the user-entered VSAT value.
+            calculatedSuperheat = (suctionLineTemp - vsat).toFixed(1);
+
+            // --- Subcool Calculation ---
+            let calculatedSubcool = 0;
+            // Subcool is the difference between LSAT and the actual liquid line temperature.
+            // We get LSAT from the liquid pressure and refrigerant type.
+            const lsat = getSaturationTemp(refrigerant, liquidPressure);
+
+            if (lsat !== null) {
+                // If we get a valid LSAT, perform the calculation.
+                calculatedSubcool = (lsat - liquidLineTemp).toFixed(1);
+                subcoolValue.textContent = calculatedSubcool;
+            } else {
+                // If LSAT is null, it means the pressure is out of range.
+                // Display an informative message to the user.
+                subcoolValue.textContent = "Pressure Out of Range";
+            }
+
+            // Update the display for superheat.
+            superheatValue.textContent = calculatedSuperheat;
+        }
+
+        // Service worker registration for PWA functionality
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js')
+                .then(registration => {
+                    console.log('Service Worker registered with scope:', registration.scope);
+                })
+                .catch(error => {
+                    console.log('Service Worker registration failed:', error);
+                });
+            });
+        }
+    </script>
+
+</body>
+</html>
